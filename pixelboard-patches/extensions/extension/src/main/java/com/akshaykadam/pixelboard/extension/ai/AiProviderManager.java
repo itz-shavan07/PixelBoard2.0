@@ -97,7 +97,9 @@ public final class AiProviderManager {
             return;
         }
 
-        AiProviderAdapter selected = findAvailable(policy.getPreferredProvider());
+        AiProviderAdapter selected = policy.getPreferredProvider() == AiProviderType.ON_DEVICE
+                && !policy.isOnDeviceEnabled()
+                ? null : findAvailable(policy.getPreferredProvider());
         boolean cloudConsentMissing = selected != null
                 && selected.getProviderType().isCloud()
                 && !cloudConsentGranted;
@@ -105,6 +107,7 @@ public final class AiProviderManager {
         // In hybrid mode, missing cloud consent routes to local processing only
         // when the user has explicitly enabled that fallback in settings.
         if ((selected == null || cloudConsentMissing)
+                && policy.isOnDeviceEnabled()
                 && policy.isOnDeviceFallbackAllowed()
                 && policy.getPreferredProvider() != AiProviderType.ON_DEVICE) {
             AiProviderAdapter local = findAvailable(AiProviderType.ON_DEVICE);
