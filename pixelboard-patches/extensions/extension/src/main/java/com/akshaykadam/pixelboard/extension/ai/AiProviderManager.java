@@ -1,6 +1,9 @@
 package com.akshaykadam.pixelboard.extension.ai;
 
-import android.content.Context;\nimport android.content.SharedPreferences;\n\nimport java.util.EnumMap;
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import java.util.EnumMap;
 import java.util.Map;
 
 /**
