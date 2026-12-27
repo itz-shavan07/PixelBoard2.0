@@ -130,6 +130,20 @@ public class AiProviderManagerTest {
     }
 
     @Test
+    public void disabledOnDeviceProviderIsNeverCalled() {
+        AiProviderManager manager = new AiProviderManager(
+                new AiProviderPolicy(AiProviderType.ON_DEVICE, false, false));
+        FakeAdapter local = new FakeAdapter(AiProviderType.ON_DEVICE, true);
+        manager.register(local);
+        Result result = new Result();
+
+        manager.execute(REQUEST, true, false, result);
+
+        assertEquals(AiProviderManager.Error.PROVIDER_UNAVAILABLE, result.error);
+        assertEquals(0, local.calls);
+    }
+
+    @Test
     public void cloudAdapterIsCalledOnlyAfterConsent() {
         AiProviderManager manager = new AiProviderManager(
                 new AiProviderPolicy(AiProviderType.GEMINI, false));
