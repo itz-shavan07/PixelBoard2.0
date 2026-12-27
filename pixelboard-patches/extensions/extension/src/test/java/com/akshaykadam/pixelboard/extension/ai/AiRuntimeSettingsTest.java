@@ -60,6 +60,20 @@ public class AiRuntimeSettingsTest {
     }
 
     @Test
+    public void localOnlyModeRespectsDisabledOnDeviceToggle() {
+        SharedPreferences preferences = freshPreferences();
+        AiRuntimeSettings.writeConnectionMode(
+                preferences, AiRuntimeSettings.MODE_ON_DEVICE_ONLY);
+        AiRuntimeSettings.setOnDeviceEnabled(preferences, false);
+
+        AiProviderPolicy policy = AiRuntimeSettings.buildProviderPolicy(preferences);
+
+        assertEquals(AiProviderType.ON_DEVICE, policy.getPreferredProvider());
+        assertFalse(policy.isOnDeviceEnabled());
+        assertFalse(policy.isOnDeviceFallbackAllowed());
+    }
+
+    @Test
     public void cloudConsentIsExplicitAndCanBeRevoked() {
         SharedPreferences preferences = freshPreferences();
         assertFalse(AiRuntimeSettings.hasCloudConsent(preferences));
