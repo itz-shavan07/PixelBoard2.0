@@ -1,6 +1,6 @@
 package com.akshaykadam.pixelboard.extension.ai;
 
-import java.util.EnumMap;
+import android.content.Context;\nimport android.content.SharedPreferences;\n\nimport java.util.EnumMap;
 import java.util.Map;
 
 /**
@@ -34,6 +34,34 @@ public final class AiProviderManager {
             throw new IllegalArgumentException("policy must not be null");
         }
         this.policy = policy;
+    }
+
+    /**
+     * Creates a router using the user's saved AI preferences.
+     * Provider adapters must still be registered by the integration layer.
+     */
+    public static AiProviderManager fromSettings(Context context) {
+        SharedPreferences preferences = AiRuntimeSettings.preferences(context);
+        AiRuntimeSettings.ensureDefaults(preferences);
+        return new AiProviderManager(
+                AiRuntimeSettings.buildProviderPolicy(preferences));
+    }
+
+    /**
+     * Executes using the current saved cloud-consent setting.
+     * The caller must invoke this only from an explicit user action.
+     */
+    public void executeWithSavedConsent(
+            Context context,
+            AiRequest request,
+            boolean userInitiated,
+            Callback callback) {
+        SharedPreferences preferences = AiRuntimeSettings.preferences(context);
+        execute(
+                request,
+                userInitiated,
+                AiRuntimeSettings.hasCloudConsent(preferences),
+                callback);
     }
 
     public synchronized void register(AiProviderAdapter adapter) {
