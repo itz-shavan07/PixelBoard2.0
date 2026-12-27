@@ -113,6 +113,23 @@ public class AiProviderManagerTest {
     }
 
     @Test
+    public void hybridModeUsesLocalProviderWhenCloudConsentIsMissing() {
+        AiProviderManager manager = new AiProviderManager(
+                new AiProviderPolicy(AiProviderType.GEMINI, true));
+        FakeAdapter gemini = new FakeAdapter(AiProviderType.GEMINI, true);
+        FakeAdapter local = new FakeAdapter(AiProviderType.ON_DEVICE, true);
+        manager.register(gemini);
+        manager.register(local);
+        Result result = new Result();
+
+        manager.execute(REQUEST, true, false, result);
+
+        assertEquals(AiProviderType.ON_DEVICE, result.provider);
+        assertEquals(0, gemini.calls);
+        assertEquals(1, local.calls);
+    }
+
+    @Test
     public void cloudAdapterIsCalledOnlyAfterConsent() {
         AiProviderManager manager = new AiProviderManager(
                 new AiProviderPolicy(AiProviderType.GEMINI, false));
