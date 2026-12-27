@@ -2969,4 +2969,81 @@
         <translation locale="th">นำเข้าไม่สำเร็จ: %1$s</translation>
         <translation locale="uk">Помилка імпорту: %1$s</translation>
     </string>
+
+    <string name="gboard_patches_ai_engine_title">
+        <translation locale="en">PixelBoard AI Engine</translation>
+        <translation locale="hi">PixelBoard AI Engine</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_summary">
+        <translation locale="en">Choose how AI features process selected text.</translation>
+        <translation locale="hi">चुने हुए टेक्स्ट को AI कैसे प्रोसेस करे, यह चुनें।</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_header">
+        <translation locale="en">Hybrid AI processing</translation>
+        <translation locale="hi">Hybrid AI प्रोसेसिंग</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_provider_section">
+        <translation locale="en">Cloud provider</translation>
+        <translation locale="hi">Cloud Provider</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_privacy_section">
+        <translation locale="en">Processing and privacy</translation>
+        <translation locale="hi">प्रोसेसिंग और गोपनीयता</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_provider_title">
+        <translation locale="en">Cloud AI provider</translation>
+        <translation locale="hi">Cloud AI Provider</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_provider_summary">
+        <translation locale="en">Choose the cloud provider. A supported adapter is required before requests can run.</translation>
+        <translation locale="hi">Cloud Provider चुनें। Request चलाने के लिए समर्थित Adapter आवश्यक है।</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_mode_title">
+        <translation locale="en">Connection mode</translation>
+        <translation locale="hi">Connection Mode</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_mode_summary">
+        <translation locale="en">Hybrid uses on-device processing when available and permitted.</translation>
+        <translation locale="hi">Hybrid उपलब्ध और अनुमत होने पर On-device प्रोसेसिंग का उपयोग करता है।</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_local_title">
+        <translation locale="en">Allow on-device processing</translation>
+        <translation locale="hi">On-device प्रोसेसिंग की अनुमति दें</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_local_summary">
+        <translation locale="en">Keep eligible processing on this device when a compatible local model is installed.</translation>
+        <translation locale="hi">संगत Local Model उपलब्ध होने पर योग्य प्रोसेसिंग इसी डिवाइस पर रखें।</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_consent_title">
+        <translation locale="en">Allow cloud processing</translation>
+        <translation locale="hi">Cloud प्रोसेसिंग की अनुमति दें</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_consent_summary">
+        <translation locale="en">When enabled, text you submit to a cloud AI action may be sent to the selected provider. Disabled by default.</translation>
+        <translation locale="hi">चालू होने पर Cloud AI Action में दिया गया टेक्स्ट चुने हुए Provider को भेजा जा सकता है। डिफ़ॉल्ट रूप से बंद।</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_mode_hybrid">
+        <translation locale="en">Hybrid</translation>
+        <translation locale="hi">Hybrid</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_mode_cloud">
+        <translation locale="en">Cloud only</translation>
+        <translation locale="hi">केवल Cloud</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_mode_local">
+        <translation locale="en">On-device only</translation>
+        <translation locale="hi">केवल On-device</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_provider_gemini">
+        <translation locale="en">Gemini</translation>
+        <translation locale="hi">Gemini</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_provider_openai">
+        <translation locale="en">OpenAI</translation>
+        <translation locale="hi">OpenAI</translation>
+    </string>
+    <string name="gboard_patches_ai_engine_not_ready">
+        <translation locale="en">Provider connection is not implemented yet. Settings are saved, but no text is sent.</translation>
+        <translation locale="hi">Provider Connection अभी लागू नहीं है। Settings सेव होती हैं, लेकिन कोई टेक्स्ट नहीं भेजा जाता।</translation>
+    </string>
 </settings-text>
