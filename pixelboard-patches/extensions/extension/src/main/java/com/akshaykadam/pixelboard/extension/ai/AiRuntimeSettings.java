@@ -118,13 +118,13 @@ public final class AiRuntimeSettings {
 
     public static AiProviderPolicy buildProviderPolicy(SharedPreferences preferences) {
         String mode = readConnectionMode(preferences);
+        boolean onDeviceEnabled = isOnDeviceEnabled(preferences);
         if (MODE_ON_DEVICE_ONLY.equals(mode)) {
-            return new AiProviderPolicy(AiProviderType.ON_DEVICE, false);
+            return new AiProviderPolicy(AiProviderType.ON_DEVICE, false, onDeviceEnabled);
         }
         AiProviderType cloud = readCloudProvider(preferences);
-        boolean localFallback = MODE_HYBRID.equals(mode)
-                && isOnDeviceEnabled(preferences);
-        return new AiProviderPolicy(cloud, localFallback);
+        boolean localFallback = MODE_HYBRID.equals(mode) && onDeviceEnabled;
+        return new AiProviderPolicy(cloud, localFallback, onDeviceEnabled);
     }
 
     private static boolean isConnectionMode(String value) {
